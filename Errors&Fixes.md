@@ -1,4 +1,10 @@
 ### Datanode failed to start after calling the start dfs script
+Try to run this command in one of the datanode
+```
+sudo /usr/local/hadoop/bin/hdfs datanode
+```
+
+If you see the following error, then read on
 ```
 19/06/02 10:52:28 INFO common.Storage: Using 1 threads to upgrade data directories (dfs.datanode.parallel.volumes.load.threads.num=1, dataDirs=1)
 19/06/02 10:52:28 INFO common.Storage: Lock on /data/hadoop/data/in_use.lock acquired by nodename 3047@c220g5-111304.wisc.cloudlab.us
