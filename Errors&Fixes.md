@@ -1,3 +1,5 @@
+# Mesos Errors:
+
 # HDFS Errors: 
 ### 1. Datanode failed to start after calling the start dfs script (due to Incompatible clusterIDs in namenode and datanode)
 Try to run this command in one of the datanode
