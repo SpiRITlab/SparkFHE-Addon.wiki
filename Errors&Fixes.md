@@ -95,4 +95,4 @@ java.net.ConnectException: Call From marta-komputer/127.0.1.1 to localhost:9000 
 This is a problem caused by function call from shared library failed to release resources and crashes the JVM at closing. This problem exists when you have two separate share libraries expose functionalities through JNI.
 
 **Solution:**
-apply [this patch](https://github.com/SpiRITlab/SparkFHE-Addon/blob/master/scripts/setup/patch/libhdfs.patch)
+apply [this patch](https://github.com/SpiRITlab/SparkFHE-Addon/blob/master/scripts/setup/patch/libhdfs.patch) and replace libhdfs.so on all nodes.
