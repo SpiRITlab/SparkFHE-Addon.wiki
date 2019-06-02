@@ -1,4 +1,4 @@
-### Datanode failed to start after calling the start dfs script
+### Datanode failed to start after calling the start dfs script (due to Incompatible clusterIDs in namenode and datanode)
 Try to run this command in one of the datanode
 ```
 sudo /usr/local/hadoop/bin/hdfs datanode
