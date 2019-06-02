@@ -1,4 +1,4 @@
-### Datanode failed to start after calling the start dfs script (due to Incompatible clusterIDs in namenode and datanode)
+### 1. Datanode failed to start after calling the start dfs script (due to Incompatible clusterIDs in namenode and datanode)
 Try to run this command in one of the datanode
 ```
 sudo /usr/local/hadoop/bin/hdfs datanode
@@ -53,3 +53,17 @@ sudo /usr/local/hadoop/sbin/start-dfs.sh
 ```
 
 Reference from [this post](https://stackoverflow.com/questions/22316187/datanode-not-starts-correctly)
+
+### 2. datanode can not connect to namenode, connection refused
+```
+java.net.ConnectException: Call From marta-komputer/127.0.1.1 to localhost:9000 failed on connection exception: java.net.ConnectException: Connection refused; For more details see:  http://wiki.apache.org/hadoop/ConnectionRefused
+```
+
+**Solution:**
+```
+<!-- default RPC IP，and use 0.0.0.0 to represent all ips-->
+    <property>
+        <name>dfs.namenode.rpc-bind-host</name>
+        <value>0.0.0.0</value>
+    </property>
+```
