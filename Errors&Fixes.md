@@ -4,7 +4,7 @@
 ### 1. Datanode failed to start after calling the start dfs script (due to Incompatible clusterIDs in namenode and datanode)
 Try to run this command in one of the datanode
 ```
-sudo /usr/local/hadoop/bin/hdfs datanode
+sudo /hadoop/bin/hdfs datanode
 ```
 
 If you see the following error, then read on
@@ -44,15 +44,15 @@ We need to remove the old clusterID assignment to the datanode. Then, reformat n
 
 on datanode
 ```
-sudo rm -rf /data/hadoop/data/
+sudo rm -rf /hdfs/*
 ```
 
 on namenode
 ```
-sudo /usr/local/hadoop/sbin/stop-dfs.sh
-sudo rm -rf /data/hadoop/data/
-sudo /usr/local/hadoop/bin/hadoop namenode -format
-sudo /usr/local/hadoop/sbin/start-dfs.sh
+sudo /hadoop/sbin/stop-dfs.sh
+sudo rm -rf /hdfs/*
+sudo /hadoop/bin/hdfs namenode -format
+sudo /hadoop/sbin/start-dfs.sh
 ```
 
 Reference from [this post](https://stackoverflow.com/questions/22316187/datanode-not-starts-correctly)
