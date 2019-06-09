@@ -96,3 +96,15 @@ This is a problem caused by function call from shared library failed to release 
 
 **Solution:**
 apply [this patch](https://github.com/SpiRITlab/SparkFHE-Addon/blob/master/scripts/setup/patch/libhdfs.patch) and replace libhdfs.so on all nodes.
+
+### 4. compiling hadoop from source, but missing protoc 2.5.0
+**Solution:**
+```
+wget https://github.com/google/protobuf/releases/download/v2.5.0/protobuf-2.5.0.tar.bz2
+tar xvf protobuf-2.5.0.tar.bz2
+cd protobuf-2.5.0
+./configure CC=clang CXX=clang++ CXXFLAGS='-std=c++11 -stdlib=libc++ -O3 -g' LDFLAGS='-stdlib=libc++' LIBS="-lc++ -lc++abi"
+make -j 4 
+sudo make install
+protoc --version
+```
