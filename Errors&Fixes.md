@@ -108,3 +108,4 @@ make -j 4
 sudo make install
 protoc --version
 ```
+More info, [instructions for installing Hadoop on mac osx](https://dev.to/zejnilovic/building-hadoop-native-libraries-on-mac-in-2019-1iee)
