@@ -109,3 +109,21 @@ sudo make install
 protoc --version
 ```
 More info, [instructions for installing Hadoop on mac osx](https://dev.to/zejnilovic/building-hadoop-native-libraries-on-mac-in-2019-1iee)
+
+### 5. zookeeper failed to start because user 'zookeeper' not found
+You can double check on this error with ```sudo tail -n100 /var/log/syslog```.
+
+To fix this problem, if zookeeper is installed through apt get, then ```sudo vim /etc/rc1.d/K01zookeeper``` and change ```NAME=zookeeper``` to ```NAME=roote```.
+
+Then, restart zookeeper
+```
+sudo systemctl daemon-reload
+sudo systemctl stop zookeeper.service
+sudo systemctl start zookeeper.service
+```
+and restart mesos as well
+```
+sudo systemctl restart mesos-master
+sudo systemctl restart zookeeper
+sudo systemctl restart spark
+```
