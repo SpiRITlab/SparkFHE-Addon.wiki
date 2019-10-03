@@ -113,7 +113,7 @@ More info, [instructions for installing Hadoop on mac osx](https://dev.to/zejnil
 ### 5. zookeeper failed to start because user 'zookeeper' not found
 You can double check on this error with ```sudo tail -n100 /var/log/syslog```.
 
-To fix this problem, if zookeeper is installed through apt get, then ```sudo vim /etc/rc1.d/K01zookeeper``` and change ```NAME=zookeeper``` to ```NAME=roote```.
+To fix this problem, if zookeeper is installed through apt get, then ```sudo vim /etc/rc1.d/K01zookeeper``` and change ```NAME=zookeeper``` to ```NAME=root```.
 
 Then, restart zookeeper
 ```
